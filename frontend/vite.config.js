@@ -1,0 +1,23 @@
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import path from 'path'
+
+export default defineConfig({
+	plugins: [vue()],
+	resolve: {
+		alias: {
+			'@': path.resolve(__dirname, 'src'),
+		},
+	},
+	server: {
+		port: 8080,
+		proxy: {
+			// PROXY: Forwards requests to ERPNext on port 8000
+			'^/(app|api|assets|files|private)': {
+				target: 'http://127.0.0.1:8000',
+				changeOrigin: true,
+				ws: true,
+			},
+		},
+	},
+})
